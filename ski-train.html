@@ -111,10 +111,13 @@ blockquote cite{display:block;margin-top:14px;font-size:10px;letter-spacing:.2em
 footer{background:var(--midnight);padding:40px 0 54px;font-size:13px;line-height:1.7;color:var(--steel)}
 footer b{color:var(--brass)}
 
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
 @media(max-width:860px){
   .two{grid-template-columns:1fr;gap:30px}
   .ticket{grid-template-columns:1fr}
   .ticket .stub{border-left:0;border-top:3px dashed var(--midnight)}
+  table.sched{min-width:600px}
 }
 </style>
 </head>
@@ -252,6 +255,7 @@ footer b{color:var(--brass)}
 
     <div style="margin-top:60px">
       <h2>That first winter, in order</h2><div class="h2rule"></div>
+      <div class="scroll-x">
       <table class="sched">
         <tr><th style="width:170px">Date</th><th>Movement</th><th style="width:130px">Result</th></tr>
         <tr><td>Winter 1937-38</td><td>Reider Byfuglin, instructor to the Great Falls Recreation Association, gives the first public ski classes in the city &mdash; free, on a hill southwest of town, sponsored jointly by the club, the Recreation Association and the WPA</td><td>&mdash;</td></tr>
@@ -261,6 +265,7 @@ footer b{color:var(--brass)}
         <tr><td>c. Feb 1938</td><td>Organisation &ldquo;perfected.&rdquo; Permanent officers elected; a committee appointed to choose a name and an emblem; dues set at $1, payable at Morris Sporting Goods</td><td>Incorporation voted</td></tr>
         <tr><td>Sun, Feb 27 1938</td><td><b>A chartered bus runs to the top of Kings Hill</b>, dropping skiers at their favourite slides. Byfuglin lays out several runs and builds a jump at Neihart</td><td>Fare ~$1.75</td></tr>
       </table>
+      </div>
       <span class="prov"><span class="tag stated">Stated</span>All rows from contemporary
       newspaper clippings preserved in Jim Hasterlik&rsquo;s scrapbook &middot; SCRAP-HASTERLIK-01</span>
     </div>
