@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Nineteen Thirties — Showdown Montana / Kings Hill</title>
+<style>
+/* ============================================================
+   PAGE 1 — "THE NINETEEN THIRTIES"
+   Design idiom: WPA / Federal Art Project silkscreen poster, c.1938.
+   Flat colour planes, five-ink palette, Futura caps, heavy rules.
+   ============================================================ */
+:root{
+  --cream:#F2E7CF;  --sand:#E3D2A6;  --spruce:#1C3A31; --pine:#2F5C4A;
+  --oxblood:#8B2E21; --rust:#C0552A; --mustard:#D9A439; --sky:#7FA6B6;
+  --ink:#141C1A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--ink);
+  font-family:"Futura","Jost","Century Gothic","Avenir Next",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* silkscreen grain */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:99; opacity:.05;
+  background-image:
+    repeating-linear-gradient(0deg,var(--ink) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px);
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- NAV : poster tab strip ---------- */
+nav{background:var(--spruce);border-bottom:6px solid var(--mustard)}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;max-width:1120px;margin:0 auto}
+nav a{
+  display:block;padding:14px 18px;color:var(--sand);text-decoration:none;
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  border-right:1px solid rgba(227,210,166,.25);
+}
+nav a:hover{background:var(--pine);color:var(--cream)}
+nav a[aria-current]{background:var(--mustard);color:var(--spruce)}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--spruce);color:var(--cream);padding:0 0 0;overflow:hidden}
+.hero-inner{max-width:1120px;margin:0 auto;padding:56px 24px 0;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:end}
+.kicker{font-size:12px;letter-spacing:.42em;color:var(--mustard);text-transform:uppercase;margin:0 0 20px}
+h1{
+  font-family:"Futura","Jost","Century Gothic",sans-serif;font-weight:700;
+  font-size:clamp(50px,8.2vw,104px);line-height:.86;letter-spacing:-.015em;
+  text-transform:uppercase;margin:0 0 6px;color:var(--cream);
+}
+h1 em{display:block;font-style:normal;color:var(--mustard)}
+.rule-stack{margin:26px 0 22px}
+.rule-stack div{height:4px;background:var(--mustard);margin-bottom:4px}
+.rule-stack div:nth-child(2){width:62%;background:var(--rust)}
+.rule-stack div:nth-child(3){width:34%;background:var(--sky)}
+.dek{font-size:17px;line-height:1.62;max-width:44ch;color:var(--sand);margin:0 0 46px}
+.hero svg{display:block;width:100%;height:auto;margin-bottom:-6px}
+
+/* ---------- STAT BAND ---------- */
+.band{background:var(--mustard);color:var(--spruce);border-bottom:8px solid var(--oxblood)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:26px 20px;border-right:2px solid rgba(28,58,49,.28)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:38px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+
+/* ---------- SECTIONS ---------- */
+section{padding:64px 0}
+h2{
+  font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--oxblood);
+  margin:0 0 26px;padding-bottom:12px;border-bottom:3px solid var(--ink);
+}
+.lede{font-size:19px;line-height:1.66;max-width:62ch;margin:0 0 34px}
+.lede strong{color:var(--oxblood)}
+
+/* ---------- CHRONOLOGY ---------- */
+.chron{border-top:3px solid var(--ink)}
+.chron .row{display:grid;grid-template-columns:150px 1fr;gap:28px;
+  padding:20px 0;border-bottom:1px solid rgba(20,28,26,.24)}
+.chron .yr{font-size:26px;font-weight:700;letter-spacing:-.01em;color:var(--pine)}
+.chron .row.key .yr{color:var(--oxblood)}
+.chron .row.key{background:rgba(217,164,57,.16);padding-left:14px;padding-right:14px;margin:0 -14px}
+.chron p{margin:0;font-size:15.5px;line-height:1.6}
+.chron .row.key p{font-size:16.5px}
+
+/* ---------- TOPIC CARDS ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.card{background:var(--spruce);color:var(--sand);text-decoration:none;display:block;
+  border-bottom:7px solid var(--mustard);transition:transform .14s}
+.card:hover{transform:translateY(-4px)}
+.card .cn{padding:16px 20px 0;font-size:11px;letter-spacing:.28em;color:var(--mustard)}
+.card h3{margin:8px 20px 10px;font-size:23px;line-height:1.06;text-transform:uppercase;color:var(--cream);font-weight:700}
+.card p{margin:0 20px 22px;font-size:14px;line-height:1.55}
+.card:nth-child(2){border-bottom-color:var(--rust)}
+.card:nth-child(3){border-bottom-color:var(--sky)}
+.card:nth-child(4){border-bottom-color:var(--oxblood)}
+.card:nth-child(5){border-bottom-color:var(--sand)}
+
+/* ---------- PLATE (photo) ---------- */
+figure.plate{margin:0;background:var(--sand);padding:14px 14px 0;border:2px solid var(--ink)}
+figure.plate img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.06)}
+figure.plate figcaption{padding:12px 2px 14px;font-size:13px;line-height:1.5}
+.prov{display:block;margin-top:7px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--pine)}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;font-size:9px;
+  letter-spacing:.14em;margin-right:6px;vertical-align:1px}
+.tag.stated{color:var(--pine)} .tag.inferred{color:var(--rust)} .tag.open{color:var(--oxblood)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+
+/* ---------- QUOTE ---------- */
+blockquote.pull{margin:38px 0;padding:30px 34px;background:var(--spruce);color:var(--cream);
+  border-left:10px solid var(--mustard)}
+blockquote.pull p{margin:0;font-size:22px;line-height:1.45;font-style:italic}
+blockquote.pull cite{display:block;margin-top:16px;font-style:normal;font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--mustard)}
+
+footer{background:var(--ink);color:var(--sand);padding:44px 0 56px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+footer h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mustard);margin:0 0 14px}
+footer p{margin:0 0 12px;font-size:13px;line-height:1.6}
+footer a{color:var(--sand)}
+
+@media(max-width:900px){
+  .hero-inner,.split,.cards,.band .wrap,footer .wrap{grid-template-columns:1fr;gap:26px}
+  .stat{border-right:0;border-bottom:2px solid rgba(28,58,49,.28)}
+  .chron .row{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html" aria-current="page">The Thirties</a></li>
+    <li><a href="ski-train.html">The Ski Train</a></li>
+    <li><a href="the-tow.html">Building the Tow</a></li>
+    <li><a href="dedication.html">The Dedication</a></li>
+    <li><a href="the-club.html">The Club</a></li>
+    <li><a href="racing-and-patrol.html">Racing &amp; Patrol</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="kicker">Showdown Montana &middot; Ninety Years</p>
+      <h1>The Nineteen<em>Thirties</em></h1>
+      <div class="rule-stack"><div></div><div></div><div></div></div>
+      <p class="dek">It began with three walks up a gulch behind a Neihart grocery
+      store. Inside four winters it had a club, two rope tows, a warming house,
+      a patrol with Forest Service authority, and a dedication attended by
+      five hundred people and four mayors.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 520 340" role="img" aria-label="Stylised view of Porphyry Peak with the two 1939 tow lines">
+        <rect width="520" height="340" fill="#1C3A31"/>
+        <circle cx="392" cy="78" r="42" fill="#D9A439"/>
+        <path d="M0 340 L112 150 L166 214 L246 88 L340 214 L392 158 L520 340 Z" fill="#F2E7CF"/>
+        <path d="M246 88 L214 130 L232 138 L214 156 L246 150 L262 168 L272 140 L296 148 L276 118 Z" fill="#7FA6B6" opacity=".55"/>
+        <path d="M0 340 L112 150 L140 190 L70 340 Z" fill="#7FA6B6" opacity=".35"/>
+        <path d="M340 214 L392 158 L520 340 L400 340 Z" fill="#7FA6B6" opacity=".35"/>
+        <!-- tow lines -->
+        <path d="M300 300 L252 100" stroke="#8B2E21" stroke-width="4" fill="none"/>
+        <path d="M180 322 L150 224" stroke="#C0552A" stroke-width="4" fill="none"/>
+        <g fill="#1C3A31">
+          <rect x="296" y="292" width="9" height="16"/><rect x="284" y="242" width="8" height="15"/>
+          <rect x="272" y="192" width="8" height="15"/><rect x="262" y="142" width="8" height="15"/>
+          <rect x="176" y="314" width="8" height="15"/><rect x="166" y="272" width="8" height="15"/>
+          <rect x="157" y="232" width="8" height="15"/>
+        </g>
+        <g fill="#1C3A31">
+          <path d="M60 340 L78 268 L96 340 Z"/><path d="M96 340 L112 282 L128 340 Z"/>
+          <path d="M430 340 L448 264 L466 340 Z"/><path d="M466 340 L482 288 L498 340 Z"/>
+        </g>
+        <text x="256" y="86" fill="#D9A439" font-family="Futura,sans-serif" font-size="13"
+              letter-spacing="3" text-anchor="middle" dy="-14">PORPHYRY PEAK</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <div class="stat"><b>1936</b><span>First skiing, O&rsquo;Brien Gulch</span></div>
+    <div class="stat"><b>1938</b><span>The club is organised</span></div>
+    <div class="stat"><b>2</b><span>Rope tows by winter 1939-40</span></div>
+    <div class="stat"><b>500+</b><span>At the dedication, Jan 21 1940</span></div>
+  </div>
+</div>
+
+<section class="wrap">
+  <h2>How it started</h2>
+  <p class="lede">Skiing came to the Little Belts around <strong>1936</strong>, and it came on foot.
+  Great Falls high-school boys rode down to Neihart and climbed <strong>O&rsquo;Brien Gulch</strong>,
+  behind the grocery store later run by Jim Hasterlik. Jack Throckmorton, who was one of them,
+  remembered the arithmetic of a day&rsquo;s skiing exactly: <em>walk up, ski down, walk up, and get
+  one more ride before dark.</em> A second account puts his own first turns a gulch over, in
+  <strong>Johnson Gulch</strong> behind Taylor&rsquo;s Restaurant &mdash; skiers walked up once in
+  the morning, ate lunch at the restaurant, and walked up twice more in the afternoon.</p>
+
+  <blockquote class="pull">
+    <p>&ldquo;We used to walk up the gulch, ski down, walk up again and have one more ride down in a day.&rdquo;</p>
+    <cite>Jack Throckmorton, recalling c.1936 &middot; Montana Parade, January 28 1962</cite>
+  </blockquote>
+
+  <div class="split">
+    <figure class="plate">
+      <img src="img/bovey-from-kings-hill-1940.jpg"
+           alt="Press photograph of the Kings Hill slopes with the runs marked in ink, captioned Near Great Falls, Mont. April 14, 1940" loading="lazy">
+      <figcaption>
+        The mountain as the club had made it. A press print with the runs drawn straight onto
+        the emulsion in ink &mdash; the solid line dropping off the summit, the dotted line
+        traversing left, and the warming house a black smudge in the timber at the bottom.
+        <span class="prov"><span class="tag stated">Stated</span>Typed caption on the print:
+        &ldquo;Near Great Falls, Mont. April 14, 1940&rdquo; &middot; PH-SKICLUB</span>
+      </figcaption>
+    </figure>
+    <figure class="plate">
+      <img src="img/clyde-knudler.jpg"
+           alt="A lone skier with a rucksack, back to camera, under rime-frosted branches" loading="lazy">
+      <figcaption>
+        A lone skier with a rucksack under rime-frosted timber, looking down the fall line.
+        No lift, no lodge, no queue &mdash; this is what a day on the hill looked like before
+        any of it was built.
+        <span class="prov"><span class="tag inferred">Filename</span>Identified as Clyde Knudler
+        by the filename only; undated &middot; PH-SKICLUB</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Chronology &middot; 1936&ndash;1942</h2>
+  <div class="chron">
+    <div class="row key"><div class="yr">c.1936</div><p><b>Skiing begins in the Neihart area</b>, in O&rsquo;Brien Gulch. The ninetieth anniversary counts from here.</p></div>
+    <div class="row"><div class="yr">1937&ndash;38</div><p>Great Falls skiers travel to Neihart. Runs in use: Johnson Gulch, O&rsquo;Brien Gulch, the schoolhouse hill, the Silver Dyke mine road, and a fast run cut along the power-line clearing.</p></div>
+    <div class="row key"><div class="yr">Jan 23 1938</div><p><b>The first ski train runs to Neihart</b> &mdash; four cars, 125 skiers, $2.05 a ticket, organised by Sam Stephenson Jr. The mayor of Neihart meets the party and offers them the run of the town.</p></div>
+    <div class="row"><div class="yr">Feb 1938</div><p>Organisation of the Great Falls Ski Club is &ldquo;perfected.&rdquo; Sam Stephenson Jr. president, James McFarland vice-president, Lillian Willcomb secretary-treasurer. Dues $1 a season, 50&cent; under 18.</p></div>
+    <div class="row"><div class="yr">Feb 27 1938</div><p>A chartered bus runs beyond Neihart <b>to the top of Kings Hill</b> &mdash; the first organised trip to the site the area still occupies.</p></div>
+    <div class="row key"><div class="yr">1938&ndash;39</div><p><b>The first rope tow is built</b> on what the club votes to name Bovey Slope. One thousand feet of endless rope, two hundred yards off the highway, with a warming house alongside.</p></div>
+    <div class="row"><div class="yr">Mar 1939</div><p>First club championships. <b>Dan Thorson</b> wins downhill, slalom and combined.</p></div>
+    <div class="row"><div class="yr">Fall 1939</div><p>The Forest Service lays out a run to the top of Porphyry Peak; CCC crews clear it. Three-quarters of a mile, 1,400 feet of drop, a twenty-five-foot cut.</p></div>
+    <div class="row key"><div class="yr">Dec 1939</div><p><b>The second lift goes in</b> &mdash; 2,500 feet to the summit, up the run the club names <b>Prentice Run</b>. Membership reaches 200.</p></div>
+    <div class="row key"><div class="yr">Jan 21 1940</div><p><b>The Kings Hill course is dedicated before more than 500 people</b> and the mayors of Great Falls, Neihart, Belt and White Sulphur Springs. A bomb gives the signal to send a skier through the tape.</p></div>
+    <div class="row"><div class="yr">Spring 1940</div><p>The Great Falls Ski Patrol is formalised under <b>Robert Selzer</b> &mdash; and the U.S. Forest Service authorises it to enforce safety on the course.</p></div>
+    <div class="row"><div class="yr">1940&ndash;41</div><p>Kings Hill is listed in <em>Ski West</em>, the federal winter-sports guide: one of twenty-five Montana points across eleven western states.</p></div>
+    <div class="row key"><div class="yr">1941&ndash;42</div><p><b>The war takes the club.</b> Club president C. Edgar Schenck enlists in the First Ski Battalion of the 87th Infantry. The CCC is dissolved. The record goes quiet.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Read on</h2>
+  <div class="cards">
+    <a class="card" href="ski-train.html">
+      <div class="cn">01</div><h3>The Ski Train</h3>
+      <p>Sunday, January 23 1938. Four cars, a baggage-car ski shop, and a mock wedding by kerosene lamp on the way home.</p>
+    </a>
+    <a class="card" href="the-tow.html">
+      <div class="cn">02</div><h3>One Horse, Ninety Horsepower</h3>
+      <p>How two rope tows got up a mountain with no road, no power and no money.</p>
+    </a>
+    <a class="card" href="dedication.html">
+      <div class="cn">03</div><h3>The Dedication</h3>
+      <p>January 21 1940. Four mayors, a midget slalom, and a bathing-beauty contest in red flannels.</p>
+    </a>
+    <a class="card" href="the-club.html">
+      <div class="cn">04</div><h3>The Great Falls Ski Club</h3>
+      <p>Who organised it, who ran it, and what a dollar a season bought you.</p>
+    </a>
+    <a class="card" href="racing-and-patrol.html">
+      <div class="cn">05</div><h3>Racing &amp; the Patrol</h3>
+      <p>Fifty miles an hour off Porphyry Peak &mdash; and the fifteen men who passed their Red Cross exams to bring you back.</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>About this page</h4>
+      <p>A design mock-up for the Showdown Montana history project. Every date and name on it
+      is drawn from the project knowledge base and carries a source; nothing has been invented
+      for effect.</p>
+      <p>Principal source for 1936&ndash;1942: <b>Jim Hasterlik&rsquo;s ski scrapbook</b>
+      (<code>SCRAP-HASTERLIK-01</code>), 52 pages of contemporary clippings.
+      Supported by the <em>Montana Parade</em>, January 28 1962 (<code>MP-1962-01-28</code>) and the
+      <em>Great Falls Tribune</em>, March 17 1988 (<code>NEWS-1988-03-17-TRIB</code>).</p>
+    </div>
+    <div>
+      <h4>Confidence</h4>
+      <p><span class="tag stated">Stated</span> said outright in a primary source.<br>
+      <span class="tag inferred">Inferred</span> reasoned from a source, not stated.<br>
+      <span class="tag open">Open</span> unresolved or contested.</p>
+      <p>Photographs are family and club prints, undated except where a caption survives.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

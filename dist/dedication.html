@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedication — Sunday, January 21, 1940 — Kings Hill</title>
+<style>
+/* ============================================================
+   PAGE 4 — "THE DEDICATION"
+   Design idiom: letterpress broadside / handbill, c.1940.
+   Aged stock, mixed wood type, heavy rules, dingbats, centred
+   stacked display. The page is the handbill.
+   ============================================================ */
+:root{
+  --stock:#EFE6D0; --stock-d:#E4D8BC; --ink:#211C15; --ink-l:#4A4034;
+  --red:#9B2620; --rule:#211C15;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:#C9BFA5; color:var(--ink);
+  font-family:"Superclarendon","Rockwell","Bookman Old Style","Georgia",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wood{font-family:"Playbill","Superclarendon","Rockwell","Bodoni 72","Didot",serif}
+.grot{font-family:"Futura","Jost","Century Gothic",sans-serif}
+
+nav{background:var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0 auto;padding:0;max-width:1000px}
+nav a{display:block;padding:13px 17px;color:var(--stock-d);text-decoration:none;font-size:11px;
+  letter-spacing:.24em;text-transform:uppercase;font-family:"Futura","Jost",sans-serif}
+nav a:hover{background:var(--red);color:#fff}
+nav a[aria-current]{background:var(--stock);color:var(--ink)}
+
+.bill{
+  max-width:840px;margin:32px auto;background:var(--stock);
+  padding:0;box-shadow:0 18px 44px rgba(0,0,0,.34);
+  border:1px solid rgba(33,28,21,.35);
+  background-image:
+    radial-gradient(circle at 18% 12%,rgba(120,100,60,.10) 0,transparent 42%),
+    radial-gradient(circle at 82% 78%,rgba(120,100,60,.12) 0,transparent 46%);
+}
+.inner{padding:44px 54px 56px;border:3px double var(--rule);margin:14px}
+
+hr.thick{border:0;height:7px;background:var(--ink);margin:16px 0 5px}
+hr.thin{border:0;height:2px;background:var(--ink);margin:0 0 18px}
+hr.hair{border:0;height:1px;background:rgba(33,28,21,.55);margin:26px 0}
+hr.pair{border:0;height:3px;background:var(--ink);margin:8px 0;position:relative}
+hr.pair::after{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--ink)}
+
+.center{text-align:center}
+.tiny{font-family:"Futura","Jost",sans-serif;font-size:10.5px;letter-spacing:.4em;
+  text-transform:uppercase;margin:0}
+.sm{font-size:15px;letter-spacing:.28em;text-transform:uppercase;margin:12px 0;font-family:"Futura","Jost",sans-serif}
+
+h1{margin:6px 0 0;line-height:.84;text-transform:uppercase}
+h1 .l1{display:block;font-size:clamp(28px,5.4vw,52px);letter-spacing:.02em;font-family:"Superclarendon","Rockwell",serif}
+h1 .l2{display:block;font-size:clamp(26px,8vw,72px);letter-spacing:-.01em;color:var(--red);
+  font-family:"Playbill","Superclarendon","Rockwell",serif;margin:4px 0 6px}
+h1 .l3{display:block;font-size:clamp(20px,3.4vw,34px);letter-spacing:.18em;font-family:"Futura","Jost",sans-serif}
+
+.date{margin:26px 0 0;font-size:clamp(22px,4.2vw,40px);letter-spacing:.06em;text-transform:uppercase;
+  font-family:"Bodoni 72","Didot","Superclarendon",serif;font-weight:700}
+.at{font-size:13px;letter-spacing:.42em;text-transform:uppercase;font-family:"Futura","Jost",sans-serif;
+  margin:14px 0 0;color:var(--ink-l)}
+
+.ding{font-size:22px;letter-spacing:.6em;margin:22px 0 10px;color:var(--red)}
+
+.turnout{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:30px 0 6px;
+  border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.turnout div{padding:20px 12px;text-align:center;border-right:1px solid rgba(33,28,21,.5)}
+.turnout div:last-child{border-right:0}
+.turnout b{display:block;font-size:34px;line-height:1;font-family:"Bodoni 72","Didot",serif}
+.turnout span{display:block;margin-top:9px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;
+  font-family:"Futura","Jost",sans-serif}
+
+h2{text-align:center;font-family:"Playbill","Superclarendon","Rockwell",serif;
+  font-size:clamp(26px,4.6vw,44px);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.h2sub{text-align:center;font-family:"Futura","Jost",sans-serif;font-size:10.5px;
+  letter-spacing:.38em;text-transform:uppercase;color:var(--red);margin:0 0 24px}
+
+/* programme */
+.prog{margin:0;padding:0;list-style:none}
+.prog li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:15px 0;
+  border-bottom:1px dotted rgba(33,28,21,.6)}
+.prog li:last-child{border-bottom:0}
+.prog .t{font-family:"Futura","Jost",sans-serif;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--red);padding-top:5px}
+.prog .e{font-size:17px;line-height:1.5}
+.prog .e b{font-family:"Superclarendon","Rockwell",serif}
+.prog .e em{display:block;font-size:14px;color:var(--ink-l);margin-top:5px;font-style:italic}
+
+.body{font-size:16.5px;line-height:1.74}
+.body p{margin:0 0 17px}
+.body p.drop::first-letter{float:left;font-size:66px;line-height:.76;padding:6px 12px 0 0;
+  color:var(--red);font-family:"Playbill","Superclarendon","Rockwell",serif}
+
+blockquote{margin:28px 0;padding:0 0 0 22px;border-left:5px solid var(--red);font-size:18px;
+  line-height:1.55;font-style:italic}
+blockquote cite{display:block;margin-top:12px;font-style:normal;font-size:10px;letter-spacing:.24em;
+  text-transform:uppercase;font-family:"Futura","Jost",sans-serif;color:var(--ink-l)}
+
+.cut{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:30px 0}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.14) brightness(1.02);
+  border:1px solid var(--ink)}
+figcaption{font-size:13.5px;line-height:1.55;padding-top:10px}
+.prov{display:block;margin-top:8px;font-family:"Futura","Jost",sans-serif;font-size:9.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--ink-l)}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;font-size:9px;
+  letter-spacing:.14em;margin-right:6px}
+.tag.stated{color:#2C5240}.tag.inferred{color:var(--red)}
+
+.speakers{border:3px double var(--ink);padding:22px 26px;margin:28px 0}
+.speakers ul{margin:0;padding:0;list-style:none;font-size:15.5px;line-height:1.9}
+.speakers li b{font-family:"Superclarendon","Rockwell",serif}
+.speakers .lbl{font-family:"Futura","Jost",sans-serif;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--red);display:block;margin-bottom:12px}
+
+.colophon{text-align:center;font-family:"Futura","Jost",sans-serif;font-size:10px;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--ink-l);line-height:2;margin-top:34px}
+
+@media(max-width:720px){
+  .inner{padding:28px 24px 36px;margin:8px}
+  .cut{grid-template-columns:1fr}
+  .turnout{grid-template-columns:1fr}
+  .turnout div{border-right:0;border-bottom:1px solid rgba(33,28,21,.5)}
+  .prog li{grid-template-columns:1fr;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">The Thirties</a></li>
+    <li><a href="ski-train.html">The Ski Train</a></li>
+    <li><a href="the-tow.html">Building the Tow</a></li>
+    <li><a href="dedication.html" aria-current="page">The Dedication</a></li>
+    <li><a href="the-club.html">The Club</a></li>
+    <li><a href="racing-and-patrol.html">Racing &amp; Patrol</a></li>
+  </ul>
+</nav>
+
+<div class="bill">
+  <div class="inner">
+
+    <div class="center">
+      <p class="tiny">The Great Falls Ski Club announces the</p>
+      <hr class="thick"><hr class="thin">
+      <h1>
+        <span class="l1">Official</span>
+        <span class="l2">Dedication</span>
+        <span class="l3">of the Kings Hill Course</span>
+      </h1>
+      <hr class="pair">
+      <p class="date">Sunday &middot; January 21 &middot; 1940</p>
+      <p class="at">Porphyry Peak &middot; Neihart, Montana &middot; Programme begins at Noon</p>
+      <div class="ding">&#10022; &#10022; &#10022;</div>
+    </div>
+
+    <div class="turnout">
+      <div><b>500+</b><span>Skiers &amp; spectators</span></div>
+      <div><b>4</b><span>Mayors in attendance</span></div>
+      <div><b>1</b><span>Casualty &mdash; a sprained ankle</span></div>
+    </div>
+
+    <hr class="hair">
+
+    <div class="body">
+      <p class="drop">The caravan left Great Falls at a quarter past nine in the morning,
+      a line of cars and a chartered bus running the sixty-eight miles south under
+      highway-patrol escort. At the mountain, sleigh service carried spectators up from
+      the car park and warming ovens had been set along the course. More than five hundred
+      people came &mdash; for a ski area that, two winters earlier, had not existed.</p>
+
+      <p><b>Russell Hubbard</b> was master of ceremonies and <b>John Rice</b> ran the special
+      events. At noon <b>a bomb gave the signal</b> to send a skier through a tape stretched
+      across the head of the new run, and Kings Hill was open.</p>
+
+      <blockquote>
+        &ldquo;A bomb will give the signal to send a skier through the tape at the beginning
+        of the new run and officially open it.&rdquo;
+        <cite>Great Falls newspaper, the week before &middot; SCRAP-HASTERLIK-01</cite>
+      </blockquote>
+    </div>
+
+    <div class="speakers">
+      <span class="lbl">Addresses from the platform</span>
+      <ul>
+        <li><b>Dedication address</b> &mdash; C. Edgar &ldquo;Eddie&rdquo; Schenck, president of the Great Falls Ski Club</li>
+        <li><b>Mayor Julius Wuerthner</b> &mdash; Great Falls</li>
+        <li><b>The Mayor of Neihart</b></li>
+        <li><b>The Mayor of Belt</b></li>
+        <li><b>The Mayor of White Sulphur Springs</b></li>
+      </ul>
+    </div>
+
+    <hr class="hair">
+
+    <h2>Programme of Events</h2>
+    <p class="h2sub">As printed in advance &middot; and as reported after</p>
+
+    <ol class="prog">
+      <li>
+        <span class="t">Noon</span>
+        <span class="e"><b>The Dedication.</b>
+        <em>The bomb, the tape, and the first skier down the new course.</em></span>
+      </li>
+      <li>
+        <span class="t">Following</span>
+        <span class="e"><b>Midget Slalom</b> &mdash; for children under four feet tall.
+        <em>The first children&rsquo;s race on this mountain, and it is written into the
+        programme ahead of the adults.</em></span>
+      </li>
+      <li>
+        <span class="t">Following</span>
+        <span class="e"><b>Comedy Skiing by &ldquo;Oscar Sitzmark&rdquo;</b>
+        <em>&mdash; in the person of Bob McKenna, the club treasurer. Reported afterwards as
+        the highlight of the day.</em></span>
+      </li>
+      <li>
+        <span class="t">Following</span>
+        <span class="e"><b>Men&rsquo;s Slalom Race.</b>
+        <em>Won by Danny Thorson, the club&rsquo;s first champion.</em></span>
+      </li>
+      <li>
+        <span class="t">Following</span>
+        <span class="e"><b>Women&rsquo;s Slalom Race.</b></span>
+      </li>
+      <li>
+        <span class="t">Following</span>
+        <span class="e"><b>Bathing Beauty Contest</b> &mdash; in red flannels.
+        <em>[[ Recorded exactly as the newspapers of January 1940 describe it. ]]</em></span>
+      </li>
+      <li>
+        <span class="t">To close</span>
+        <span class="e"><b>Presentation of Awards.</b></span>
+      </li>
+    </ol>
+
+    <hr class="hair">
+
+    <div class="cut">
+      <figure>
+        <img src="img/mayor-on-skis.jpg"
+             alt="An older man in an overcoat, plaid cap and spectacles standing on skis in a crowd of skiers" loading="lazy">
+        <figcaption>
+          A man in a topcoat, necktie, plaid cap and spectacles &mdash; on skis, in a crowd,
+          gripping his poles like a handrail. Not dressed to ski. Dressed to be photographed skiing.
+          <span class="prov"><span class="tag inferred">Inferred</span>Filed as
+          &ldquo;Mayor on Skiis.&rdquo; Undated and uncaptioned; a dedication-day identification
+          is plausible but unproven &middot; PH-SKICLUB</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="img/ed-schenck.jpg"
+             alt="Two young men on skis in front of snow-laden conifers, one in a felt hat" loading="lazy">
+        <figcaption>
+          Two skiers, wool trousers, cable bindings, bamboo poles, one in a soft felt hat.
+          The man who gave the dedication address was a Neihart boy: <b>C. Edgar Schenck</b>,
+          born Great Falls 1914, schooled at Neihart.
+          <span class="prov"><span class="tag inferred">Filename</span>Identified as Ed Schenck
+          by the filename only &middot; PH-SKICLUB</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <hr class="hair">
+
+    <div class="body">
+      <p><b>What the day was for.</b> Six weeks earlier the club had run &ldquo;Ski Club Week&rdquo;
+      in Great Falls &mdash; downtown window displays, a fashion show at the Liberty theatre, a
+      Sun Valley colour film at the Junior High. The committee chairman, C. B. Anderson, said what
+      the whole exercise was aimed at:</p>
+
+      <blockquote>
+        &ldquo;This should be a real skiing center&hellip; It now numbers 200 and we hope to make it 1,000.&rdquo;
+        <cite>C. B. Anderson, Ski Club Week, December 3&ndash;9 1939</cite>
+      </blockquote>
+
+      <p>The dedication was the closing argument. And it worked well enough that within the year
+      Kings Hill was listed in <em>Ski West</em>, the U.S. Travel Bureau&rsquo;s federal
+      winter-sports publication &mdash; one of twenty-five Montana points across eleven western
+      states, entered by the Great Falls Chamber of Commerce from information supplied by club
+      president Alden Lohrke and by R. T. Ferguson, supervisor of the Lewis and Clark National Forest.</p>
+
+      <p><b>The only casualty of the day was Jim McMahon, who sprained an ankle.</b></p>
+    </div>
+
+    <hr class="thin"><hr class="thick">
+
+    <p class="colophon">
+      Compiled from contemporary clippings in Jim Hasterlik&rsquo;s ski scrapbook
+      &middot; <code>SCRAP-HASTERLIK-01</code><br>
+      Names and spellings as printed in 1940 &middot; A design mock-up for the Showdown Montana history project
+    </p>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Falls Ski Club, 1938–1942 — Showdown Montana</title>
+<style>
+/* ============================================================
+   PAGE 5 — "THE GREAT FALLS SKI CLUB"
+   Design idiom: 1930s newspaper page. Cream newsprint, multi-column
+   serif text, hairline column rules, halftone-dot photo screen,
+   stacked decks under the headline, a boxed roster.
+   ============================================================ */
+:root{
+  --news:#EDE7D8; --news-d:#DFD6C1; --ink:#1A1814; --ink-l:#4C463C;
+  --rule:#1A1814; --red:#8A2318;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:#BEB5A0;color:var(--ink);
+  font-family:"Iowan Old Style","Hoefler Text","Georgia","Times New Roman",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:"Futura","Jost","Century Gothic",sans-serif}
+
+nav{background:var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0 auto;padding:0;max-width:1120px}
+nav a{display:block;padding:13px 17px;color:var(--news-d);text-decoration:none;font-size:11px;
+  letter-spacing:.24em;text-transform:uppercase;font-family:"Futura","Jost",sans-serif}
+nav a:hover{background:var(--red);color:#fff}
+nav a[aria-current]{background:var(--news);color:var(--ink)}
+
+.page{max-width:1120px;margin:26px auto;background:var(--news);padding:38px 46px 54px;
+  box-shadow:0 16px 40px rgba(0,0,0,.3)}
+
+/* ---------- FOLIO ---------- */
+.folio{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:9px;font-family:"Futura","Jost",sans-serif;
+  font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-l)}
+
+/* ---------- MASTHEAD ---------- */
+.mast{text-align:center;border-bottom:5px solid var(--rule);padding:26px 0 18px;margin-bottom:4px}
+.mast .over{font-family:"Futura","Jost",sans-serif;font-size:10.5px;letter-spacing:.5em;
+  text-transform:uppercase;color:var(--red);margin:0 0 16px}
+h1{margin:0;font-family:"Bodoni 72","Didot","Playbill",serif;font-weight:700;
+  font-size:clamp(38px,7vw,82px);line-height:.94;letter-spacing:-.01em;text-transform:uppercase}
+.decks{margin:20px auto 0;max-width:60ch}
+.decks p{margin:0;padding:9px 0;font-family:"Futura","Jost",sans-serif;font-size:13px;
+  letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(26,24,20,.4)}
+.decks p:first-child{border-top:0;font-size:15px}
+
+/* ---------- COLUMNS ---------- */
+.cols{column-count:3;column-gap:34px;column-rule:1px solid rgba(26,24,20,.4);
+  margin-top:30px;font-size:15px;line-height:1.62;text-align:justify;hyphens:auto}
+.cols p{margin:0 0 14px}
+.cols p.first::first-letter{float:left;font-size:58px;line-height:.78;padding:5px 9px 0 0;
+  font-family:"Bodoni 72","Didot",serif;color:var(--red)}
+.cols h3{font-family:"Futura","Jost",sans-serif;font-size:11px;letter-spacing:.26em;
+  text-transform:uppercase;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--rule);
+  break-after:avoid}
+.cols .sub{text-align:center;font-family:"Futura","Jost",sans-serif;font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;margin:20px 0 12px;color:var(--red)}
+
+/* ---------- CUTS ---------- */
+figure.cut{margin:0 0 26px;break-inside:avoid}
+figure.cut img{display:block;width:100%;height:auto;
+  filter:grayscale(1) contrast(1.22) brightness(1.05);border:1px solid var(--ink)}
+figure.cut figcaption{font-family:"Futura","Jost",sans-serif;font-size:11.5px;line-height:1.55;
+  padding:9px 0 0;text-align:left}
+.prov{display:block;margin-top:7px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-l)}
+.tag{display:inline-block;padding:1px 5px;border:1px solid currentColor;font-size:8.5px;
+  letter-spacing:.14em;margin-right:5px}
+.tag.stated{color:#2C5240}.tag.inferred{color:var(--red)}
+
+/* ---------- BOXED ROSTER ---------- */
+.roster{border:3px double var(--rule);padding:22px 24px;margin:34px 0 0;break-inside:avoid}
+.roster h2{margin:0 0 4px;font-family:"Futura","Jost",sans-serif;font-size:12px;
+  letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.roster .rs{text-align:center;font-family:"Futura","Jost",sans-serif;font-size:9.5px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:"Futura","Jost",sans-serif;font-size:9.5px;letter-spacing:.2em;
+  text-transform:uppercase;padding:8px 10px;border-bottom:2px solid var(--rule);font-weight:400}
+td{padding:10px;border-bottom:1px solid rgba(26,24,20,.28);vertical-align:top;line-height:1.5}
+td:first-child{font-family:"Futura","Jost",sans-serif;font-size:12px;letter-spacing:.1em;
+  white-space:nowrap;color:var(--red)}
+tr:last-child td{border-bottom:0}
+
+/* ---------- DUES BOX ---------- */
+.dues{border:1px solid var(--rule);padding:18px 20px;margin:26px 0;background:var(--news-d);break-inside:avoid}
+.dues h4{margin:0 0 12px;font-family:"Futura","Jost",sans-serif;font-size:10.5px;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--red)}
+.dues dl{margin:0;font-size:14px;line-height:1.7}
+.dues dt{font-family:"Futura","Jost",sans-serif;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ink-l);margin-top:10px}
+.dues dd{margin:2px 0 0}
+
+.pull{border-top:4px solid var(--rule);border-bottom:4px solid var(--rule);padding:18px 0;
+  margin:22px 0;font-family:"Bodoni 72","Didot",serif;font-size:21px;line-height:1.36;
+  font-style:italic;text-align:left;break-inside:avoid}
+.pull cite{display:block;margin-top:12px;font-family:"Futura","Jost",sans-serif;font-size:9.5px;
+  letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--ink-l)}
+
+.endnote{border-top:1px solid var(--rule);margin-top:36px;padding-top:18px;
+  font-family:"Futura","Jost",sans-serif;font-size:11px;line-height:1.85;color:var(--ink-l)}
+.endnote b{color:var(--red);font-weight:400}
+
+@media(max-width:1000px){.cols{column-count:2}}
+@media(max-width:760px){
+  .page{padding:22px 20px 34px;margin:12px}
+  .cols{column-count:1}
+  .folio{flex-direction:column;gap:5px;align-items:flex-start}
+  .roster{overflow-x:auto}
+  .roster table{min-width:640px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">The Thirties</a></li>
+    <li><a href="ski-train.html">The Ski Train</a></li>
+    <li><a href="the-tow.html">Building the Tow</a></li>
+    <li><a href="dedication.html">The Dedication</a></li>
+    <li><a href="the-club.html" aria-current="page">The Club</a></li>
+    <li><a href="racing-and-patrol.html">Racing &amp; Patrol</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <div class="folio">
+    <span>Showdown Montana &middot; Ninety Years</span>
+    <span>The Ski Club Era &middot; 1936&ndash;1956</span>
+    <span>Section II</span>
+  </div>
+
+  <div class="mast">
+    <p class="over">Organised at the Y.M.C.A. &middot; Incorporated 1938</p>
+    <h1>The Great Falls<br>Ski Club</h1>
+    <div class="decks">
+      <p>A dollar a season, fifty cents if you were under eighteen</p>
+      <p>From a committee appointed to choose a name and an emblem, to two hundred members, two rope tows and a federal listing &mdash; in three winters</p>
+      <p>Then the war took the officers, and the club with them</p>
+    </div>
+  </div>
+
+  <div class="cols">
+    <p class="first">Every ski area starts with somebody doing the paperwork. At Kings Hill it
+    was a group of Great Falls skiers who met at the Y.M.C.A. at the end of January 1938 and
+    elected temporary officers &mdash; <b>Sam Stephenson Jr.</b> president, <b>Jim McFarland</b>
+    vice-president, <b>Bill Bertsche</b> secretary-treasurer.</p>
+
+    <p>Within a month the organisation was, in the newspaper&rsquo;s word,
+    &ldquo;perfected.&rdquo; Permanent officers were elected, the club voted to incorporate and
+    to join the Montana State Ski Association, <b>Lillian Willcomb</b> took the membership drive,
+    and a committee was appointed to do the two things every new club must:
+    <b>select a name and an emblem</b>.</p>
+
+    <figure class="cut">
+      <img src="img/group-of-seven.jpg"
+           alt="Seven skiers posed across a snow slope among standing burned snags" loading="lazy">
+      <figcaption>Seven of them, posed across a slope among standing burned snags &mdash; wool,
+      knapsacks, berets and sunglasses. Not one face is identified.
+      <span class="prov"><span class="tag inferred">Open</span>Undated, uncaptioned, unnamed.
+      Seven people awaiting identification &middot; PH-SKICLUB</span></figcaption>
+    </figure>
+
+    <p>They were not, at that point, a club with a mountain. That first season they skied the
+    gulches at Neihart, the schoolhouse hill, the Silver Dyke mine road and a fast run cut along
+    the power-line clearing. The Civilian Conservation Corps camp on Belt Creek, eight miles
+    beyond Monarch, was opened to them, and CCC workers built a temporary jump at the club&rsquo;s
+    request.</p>
+
+    <h3>Dues, and what they bought</h3>
+
+    <p>Membership was <b>one dollar a season</b>, fifty cents for anyone under eighteen, payable
+    over the counter at Morris Sporting Goods. That figure tells you what kind of organisation
+    this was: not a business with customers, a subscription with members who were also the
+    labour force.</p>
+
+    <div class="dues">
+      <h4>Schedule of charges</h4>
+      <dl>
+        <dt>Season dues, 1938</dt><dd>$1.00 &middot; 50&cent; under 18</dd>
+        <dt>Life membership, 1940</dt><dd>$5.00 &mdash; free use of the lift all year, a club emblem, and the right to compete</dd>
+        <dt>Reduced rate, 1941</dt><dd>$4.00 &mdash; the club voted its dues <em>down</em> the autumn the war started</dd>
+        <dt>Lift, 1938-39</dt><dd>50&cent; a day members &middot; $1 non-members</dd>
+        <dt>High school members</dt><dd>Half rates on the lift</dd>
+      </dl>
+      <span class="prov"><span class="tag stated">Stated</span>Membership receipts and clippings,
+      SCRAP-HASTERLIK-01. Jim Hasterlik took out the $5.00 membership on Oct 25 1940 and renewed
+      at $4.00 on Oct 25 1941</span>
+    </div>
+
+    <p>By the autumn of 1939 the club had <b>two hundred members</b>. By 1940-41 it had a listing
+    in <em>Ski West</em>, the U.S. Travel Bureau&rsquo;s federal winter-sports publication, and a
+    settled description of itself: <em>&ldquo;In Lewis and Clark national forest, elevation 7,500
+    to 8,200 feet&hellip; One hundred square miles&hellip; Four acres practice slopes. Season extends
+    from Dec. 15 to April 15.&rdquo;</em></p>
+
+    <div class="pull">
+      &ldquo;This should be a real skiing center&hellip; It now numbers 200 and we hope to make it 1,000.&rdquo;
+      <cite>C. B. Anderson, Ski Club Week committee chairman, December 1939</cite>
+    </div>
+
+    <h3>The women of the club</h3>
+
+    <p><b>Lillian Willcomb</b> was secretary-treasurer from the club&rsquo;s founding and signed
+    its oldest surviving document &mdash; the notice of the September 1, 1939 meeting. She chaired
+    the membership drive and served until she resigned in the spring of 1940, succeeded by
+    <b>Mrs. Robert A. Nathan Jr.</b>, who also handled the bookings for ski lessons.
+    <b>Jane Barker</b> was a director from the first permanent slate.</p>
+
+    <p><b>Sigrid Fagenstrom</b> was club secretary through the war winter of 1941-42 and won the
+    women&rsquo;s downhill championship. <b>Constance Johnson</b> chaired entertainment and the
+    Skiers&rsquo; Ball. <b>Mary Taylor</b> was on the racing committee and was the women&rsquo;s
+    slalom champion; <b>Helen Foster</b> ran publicity; <b>Helen Nolde</b> sat on the racing
+    committee; <b>Mary Helen Mathieson</b> was secretary-treasurer of the High School Ski Club.</p>
+
+    <figure class="cut">
+      <img src="img/four-skiers-in-the-burn.jpg"
+           alt="Four skiers resting among burned snags, one in shirtsleeves, two seated in the snow" loading="lazy">
+      <figcaption>Four skiers resting in the same burn &mdash; one in shirtsleeves, one in a
+      Nordic-patterned sweater, two sitting in the snow. Poles with big leather baskets.
+      <span class="prov"><span class="tag inferred">Inferred</span>The identical burned snags
+      suggest the same outing as the group of seven &middot; PH-SKICLUB</span></figcaption>
+    </figure>
+
+    <h3>The high school club</h3>
+
+    <p>In 1938-39 &mdash; <em>&ldquo;the first year a ski club has been organized&rdquo;</em> at
+    the school &mdash; the <b>Great Falls High School Ski Club</b> formed with about fifty members,
+    <b>Sidney D. Bachelder</b> as adviser and <b>Jim Hasterlik</b> as its president. Members got
+    half rates on the lift. The following year <b>Jack Halseth</b> was president, <b>George
+    Savage</b> vice-president, <b>Mary Helen Mathieson</b> secretary-treasurer.</p>
+
+    <p>The arrangement between the two clubs was better than sponsorship. On <b>March 27, 1940</b>
+    the high school club <b>operated the lifts for the day and kept all the profits</b>. In the
+    autumn of 1941 the whole High School Ski Club was put on lift collection under
+    <b>Frank Steele</b>.</p>
+
+    <h3>The war</h3>
+
+    <p>In October 1941 <b>Jack Throckmorton</b> succeeded Alden Lohrke as president. The club
+    lowered its dues, adopted a new membership plan, ran its own transportation system with
+    committee members downtown every Saturday, and wrote to the state highway commission and the
+    Forest Service urging immediate repair of the Monarch&ndash;Neihart road. It reads like an
+    organisation with plans.</p>
+
+    <p>Then <b>C. Edgar Schenck</b> &mdash; the man who had given the dedication address, and who
+    had been awarded the Junior Chamber of Commerce distinguished service key for his work
+    developing skiing in Great Falls &mdash; enlisted in the <b>First Ski Battalion of the 87th
+    Infantry</b>. Recruiting for the mountain troops ran through the National Ski Patrol, and it
+    went straight through clubs like this one. In 1942 the CCC was dissolved. The scrapbook&rsquo;s
+    Kings Hill record stops.</p>
+
+    <p>Two of the club&rsquo;s own would go on to found <b>Big Mountain</b> at Whitefish after the
+    war: <b>George Prentice</b> and <b>Ed Schenck</b>. And back at Kings Hill, the man who kept
+    the lights on was <b>Dr. Earl Hall</b>, refused for service as the district&rsquo;s only
+    doctor &mdash; <em>&ldquo;so for something to do in the winter, dad and some others reopened
+    it.&rdquo;</em></p>
+  </div>
+
+  <div class="roster">
+    <h2>Officers of the Great Falls Ski Club</h2>
+    <p class="rs">As recorded in contemporary clippings &middot; spellings unchanged</p>
+    <table>
+      <tr>
+        <th style="width:118px">Season</th><th>President</th><th>Vice-President</th>
+        <th>Secretary</th><th>Treasurer</th><th style="width:200px">Directors &amp; notes</th>
+      </tr>
+      <tr>
+        <td>Jan 1938<br><span style="color:var(--ink-l)">temporary</span></td>
+        <td>Sam Stephenson Jr.</td><td>Jim McFarland</td>
+        <td colspan="2">Bill Bertsche <em>(sec.-treas.)</em></td>
+        <td>First meeting of the club</td>
+      </tr>
+      <tr>
+        <td>Feb 1938<br><span style="color:var(--ink-l)">permanent</span></td>
+        <td>Sam Stephenson Jr.</td><td>James McFarland</td>
+        <td colspan="2">Lillian Willcomb <em>(sec.-treas.)</em></td>
+        <td>F. S. Weimer &middot; William Rice &middot; William Kennedy &middot; Jane Barker</td>
+      </tr>
+      <tr>
+        <td>1938-39</td>
+        <td>James McFarland</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td>
+        <td>The first tow is built. Bovey and F. Weimer head the committee</td>
+      </tr>
+      <tr>
+        <td>c.1939</td>
+        <td>Denny Johnson</td><td>Monty Smith</td><td>Lillian Willcomb</td><td>Bob McKenna</td>
+        <td>Membership &ldquo;more than 100.&rdquo; The course is named <b>Bovey&rsquo;s Slope</b>.
+        Sever Amulet[?] director of instruction</td>
+      </tr>
+      <tr>
+        <td>1939-40</td>
+        <td>E. O. &ldquo;Eddie&rdquo; Schenck</td><td>Floyd S. Weimer</td>
+        <td>Lillian Willcomb <em>&rarr; Mrs. Robert A. Nathan Jr., spring 1940</em></td>
+        <td>Roscoe Rowe</td>
+        <td>Membership 200. The second lift; the dedication</td>
+      </tr>
+      <tr>
+        <td>1940-41</td>
+        <td>Alden Lohrke</td><td>&mdash;</td><td>&mdash;</td>
+        <td>Julius C. Peters Jr.</td>
+        <td>The <em>Ski West</em> listing. The membership card, lift button and hand-drawn map
+        posted to every member, Nov 29 1940</td>
+      </tr>
+      <tr>
+        <td>1941-42</td>
+        <td>Jack Throckmorton</td><td>Bob Campbell</td><td>Sigrid Fagenstrom</td>
+        <td>Julius Peters Jr.</td>
+        <td>Bob McKenna &middot; George Keyser &middot; Roscoe Rowe. Dues lowered; the war ends the era</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="endnote">
+    <b>On the names.</b> Every name above is spelled as its source spells it. Where a source is
+    uncertain of a word it is marked <b>[?]</b>. Variants are recorded rather than corrected &mdash;
+    a misspelling is itself evidence, and a later document often resolves it.<br>
+    <b>Sources.</b> Jim Hasterlik&rsquo;s ski scrapbook, <code>SCRAP-HASTERLIK-01</code>, 52 pages
+    of contemporary clippings and membership receipts &middot; <em>Great Falls Tribune</em>,
+    March 17 1988 &middot; <em>Great Falls Tribune</em>, December 13 1996 &middot; photographs
+    <code>PH-SKICLUB</code>.<br>
+    <b>A design mock-up</b> for the Showdown Montana history project. Nothing on this page was
+    invented for effect.
+  </div>
+
+</div>
+
+</body>
+</html>

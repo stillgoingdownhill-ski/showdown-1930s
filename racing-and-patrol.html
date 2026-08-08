@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Racing &amp; the Patrol, 1939–1942 — Kings Hill</title>
+<style>
+/* ============================================================
+   PAGE 6 — "RACING & THE PATROL"
+   Design idiom: Art Deco sports page / trophy card, c.1940.
+   Black, gold and bone. Stepped Deco frames, sunburst, ranked
+   results cards, an engraved patrol badge.
+   ============================================================ */
+:root{
+  --black:#12100D; --coal:#1E1A15; --gold:#C6A24A; --gold-l:#E5CB84;
+  --bone:#EFE9DC; --bone-d:#D6CDB8; --red:#93251C;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--black);color:var(--bone);
+  font-family:"Futura","Jost","Century Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+.deco{font-family:"Bodoni 72","Didot","Copperplate",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+nav{background:var(--coal);border-bottom:1px solid var(--gold)}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0 auto;padding:0;max-width:1080px}
+nav a{display:block;padding:13px 17px;color:var(--bone-d);text-decoration:none;font-size:11px;
+  letter-spacing:.24em;text-transform:uppercase}
+nav a:hover{color:var(--gold-l)}
+nav a[aria-current]{background:var(--gold);color:var(--black)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:64px 0 58px;overflow:hidden;text-align:center;
+  border-bottom:1px solid rgba(198,162,74,.5)}
+.hero .rays{position:absolute;left:50%;top:-40%;width:1200px;height:1200px;
+  transform:translateX(-50%);opacity:.14;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.eyebrow{font-size:10.5px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin:0 0 24px}
+h1{margin:0;font-size:clamp(38px,6.6vw,76px);line-height:.98;text-transform:uppercase;
+  font-family:"Bodoni 72","Didot",serif;font-weight:700;letter-spacing:.01em}
+h1 span{color:var(--gold)}
+.deco-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:28px 0 24px}
+.deco-rule i{height:1px;width:110px;background:var(--gold)}
+.deco-rule b{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.deco-rule b:nth-of-type(2){width:15px;height:15px}
+.dek{max-width:60ch;margin:0 auto;font-size:16.5px;line-height:1.7;color:#CFC7B4}
+
+/* ---------- CARD GRID ---------- */
+section{padding:58px 0}
+h2{text-align:center;font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.h2sub{text-align:center;font-family:"Bodoni 72","Didot",serif;font-size:clamp(24px,3.6vw,38px);
+  text-transform:uppercase;margin:0 0 36px;letter-spacing:.02em}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:var(--coal);border:1px solid var(--gold);position:relative;padding:26px 28px 24px}
+/* stepped deco corners */
+.card::before,.card::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold)}
+.card::before{top:7px;left:7px;border-right:0;border-bottom:0}
+.card::after{bottom:7px;right:7px;border-left:0;border-top:0}
+.card .meta{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.card h3{margin:0 0 4px;font-family:"Bodoni 72","Didot",serif;font-size:25px;line-height:1.14;
+  text-transform:uppercase;letter-spacing:.01em}
+.card .terms{font-size:12.5px;letter-spacing:.06em;color:#B3AA95;margin:0 0 18px;line-height:1.6}
+ol.rank{list-style:none;margin:0;padding:0;counter-reset:r}
+ol.rank li{counter-increment:r;display:grid;grid-template-columns:34px 1fr auto;gap:12px;
+  padding:9px 0;border-bottom:1px solid rgba(198,162,74,.24);font-size:15px;align-items:baseline}
+ol.rank li:last-child{border-bottom:0}
+ol.rank li::before{content:counter(r);font-family:"Bodoni 72","Didot",serif;font-size:17px;color:var(--gold)}
+ol.rank li b{font-weight:400}
+ol.rank li span{font-size:13.5px;color:var(--gold-l);letter-spacing:.04em;white-space:nowrap}
+ol.rank li:first-child b{color:var(--gold-l)}
+.card .foot{margin:16px 0 0;font-size:12px;line-height:1.6;color:#A79E89;border-top:1px solid rgba(198,162,74,.3);padding-top:12px}
+
+/* ---------- TROPHY BAR ---------- */
+.trophies{background:var(--gold);color:var(--black);padding:34px 0}
+.trophies .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;text-align:center}
+.trophies .t{padding:0 10px}
+.trophies b{display:block;font-family:"Bodoni 72","Didot",serif;font-size:24px;text-transform:uppercase;margin-bottom:8px}
+.trophies span{display:block;font-size:12.5px;line-height:1.6}
+.trophies .t+.t{border-left:1px solid rgba(18,16,13,.35)}
+
+/* ---------- PATROL ---------- */
+.patrol{background:var(--coal);border-top:1px solid rgba(198,162,74,.5);
+  border-bottom:1px solid rgba(198,162,74,.5)}
+.patrol .split{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start}
+.badge{display:block;width:100%;height:auto}
+.patrol p{font-size:16px;line-height:1.74;margin:0 0 17px;color:#DCD4C0}
+.patrol p b{color:var(--gold-l);font-weight:400}
+.namelist{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px;padding:0;list-style:none}
+.namelist li{border:1px solid var(--gold);padding:7px 13px;font-size:13px;letter-spacing:.08em;color:var(--gold-l)}
+.namelist li.lead{background:var(--gold);color:var(--black)}
+blockquote{margin:26px 0;padding:20px 24px;border:1px solid var(--gold);
+  background:rgba(198,162,74,.07)}
+blockquote p{margin:0;font-family:"Bodoni 72","Didot",serif;font-size:19px;line-height:1.5;font-style:italic;color:var(--bone)}
+blockquote cite{display:block;margin-top:14px;font-style:normal;font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold)}
+
+/* ---------- PLATES ---------- */
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+figure{margin:0;border:1px solid var(--gold);padding:10px 10px 0;background:var(--coal)}
+figure img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.1) sepia(.12)}
+figcaption{padding:11px 2px 13px;font-size:13px;line-height:1.55;color:#CFC7B4}
+.prov{display:block;margin-top:8px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8E8672}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;font-size:9px;letter-spacing:.14em;margin-right:6px}
+.tag.stated{color:#8FBF9B}.tag.inferred{color:#D08A5E}.tag.open{color:#C97A6E}
+
+/* ---------- OUTBOARD ---------- */
+.away{padding:56px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+  padding:10px 12px;border-bottom:1px solid var(--gold);font-weight:400}
+td{padding:13px 12px;border-bottom:1px solid rgba(198,162,74,.2);vertical-align:top;line-height:1.55}
+td:first-child{white-space:nowrap;color:var(--gold-l);font-size:13.5px}
+
+.memorial{border:1px solid var(--red);padding:26px 28px;margin-top:44px;background:rgba(147,37,28,.1)}
+.memorial h3{margin:0 0 12px;font-family:"Bodoni 72","Didot",serif;font-size:23px;text-transform:uppercase;color:var(--bone)}
+.memorial p{margin:0 0 14px;font-size:15.5px;line-height:1.7;color:#DCD4C0}
+.memorial p:last-child{margin-bottom:0}
+
+footer{background:var(--coal);padding:36px 0 54px;font-size:12.5px;line-height:1.75;color:#8E8672}
+footer b{color:var(--gold);font-weight:400}
+
+@media(max-width:900px){
+  .cards,.plates,.trophies .wrap{grid-template-columns:1fr}
+  .trophies .t+.t{border-left:0;border-top:1px solid rgba(18,16,13,.35);padding-top:22px}
+  .patrol .split{grid-template-columns:1fr;gap:26px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">The Thirties</a></li>
+    <li><a href="ski-train.html">The Ski Train</a></li>
+    <li><a href="the-tow.html">Building the Tow</a></li>
+    <li><a href="dedication.html">The Dedication</a></li>
+    <li><a href="the-club.html">The Club</a></li>
+    <li><a href="racing-and-patrol.html" aria-current="page">Racing &amp; Patrol</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <svg class="rays" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="#C6A24A">
+      <path d="M200 200 L0 130 L0 170 Z"/><path d="M200 200 L0 210 L0 250 Z"/>
+      <path d="M200 200 L400 130 L400 170 Z"/><path d="M200 200 L400 210 L400 250 Z"/>
+      <path d="M200 200 L120 0 L160 0 Z"/><path d="M200 200 L240 0 L280 0 Z"/>
+      <path d="M200 200 L120 400 L160 400 Z"/><path d="M200 200 L240 400 L280 400 Z"/>
+      <path d="M200 200 L20 40 L48 12 Z"/><path d="M200 200 L380 40 L352 12 Z"/>
+      <path d="M200 200 L20 360 L48 388 Z"/><path d="M200 200 L380 360 L352 388 Z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Kings Hill &middot; 1939&ndash;1942</p>
+    <h1>Racing <span>&amp;</span> the Patrol</h1>
+    <div class="deco-rule"><i></i><b></b><b></b><b></b><i></i></div>
+    <p class="dek">A mile and a quarter from the top of Porphyry Peak to the bottom of Bovee
+    Slope, twelve hundred feet of drop, and speeds over fifty miles an hour &mdash; on wooden
+    skis, in wool, with no groomed snow and no fencing. The men and women who did it, and the
+    fifteen who passed their Red Cross examinations so somebody could bring them down.</p>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>The record</h2>
+  <p class="h2sub">Club Championships</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <p class="meta">March 1939 &middot; the first ever held</p>
+      <h3>First Club Championships</h3>
+      <p class="terms">Downhill, slalom and combined. Dan Thorson takes all three.</p>
+      <ol class="rank">
+        <li><b>Dan Thorson</b><span>Class A &middot; all three</span></li>
+        <li><b>Monty Smith</b><span>Class A</span></li>
+        <li><b>George Savage</b><span>Class A</span></li>
+      </ol>
+      <p class="foot">Class B: Clifford Rumford, Bob McKenna, Ed Schenk. Thorson takes both the
+      <b>Hubbard trophy</b> and the <b>Morris trophy</b>.</p>
+    </div>
+
+    <div class="card">
+      <p class="meta">March 17, 1940 &middot; 23 starters</p>
+      <h3>Club Downhill</h3>
+      <p class="terms">A mile and a quarter, top of Porphyry Peak to the bottom of Bovee Slope.
+      1,225 feet of drop. Speeds over 50 mph.</p>
+      <ol class="rank">
+        <li><b>Dan Thorson</b><span>1:29.5</span></li>
+        <li><b>Clifford Rumford</b><span>1:38.9</span></li>
+        <li><b>George Savage</b><span>1:42.3</span></li>
+        <li><b>Bob Steele</b><span>1:44.3</span></li>
+        <li><b>George Prentice</b><span>1:48.2</span></li>
+      </ol>
+      <p class="foot">Further down the same field: <b>Charles Bovey 2:29.8</b> &mdash; the man the
+      slope is named for, racing on it &mdash; and <b>Jim Hasterlik 2:54.4</b>, whose scrapbook
+      is why any of this is known.</p>
+    </div>
+
+    <div class="card">
+      <p class="meta">March 31, 1940 &middot; on the power line run</p>
+      <h3>Club Slalom</h3>
+      <p class="terms">About half a mile, laid out by Virgil Newman of the Ken Syverson ski school.
+      23 men and 15 women entered.</p>
+      <ol class="rank">
+        <li><b>Dan Thorson</b><span>Class A &middot; 2:02</span></li>
+        <li><b>Ralph Savage</b><span>Class B, 1st</span></li>
+        <li><b>Jim Hasterlik</b><span>Class B, 2nd &middot; 3:00</span></li>
+      </ol>
+      <p class="foot">Officials: <b>Julius Peters</b> starter, <b>George Thomas</b> finish judge,
+      <b>Bob Selzer</b> and <b>Leslie Peters</b> of the Ski Patrol on first aid.</p>
+    </div>
+
+    <div class="card">
+      <p class="meta">March 31, 1940 &middot; fifteen entered</p>
+      <h3>Women&rsquo;s Slalom</h3>
+      <p class="terms">Run the same day, on the same course, and reported in the same columns.</p>
+      <ol class="rank">
+        <li><b>Mary Taylor</b><span>1:03 &middot; champion</span></li>
+        <li><b>Nancy Moran</b><span>2nd</span></li>
+        <li><b>Helen Foster</b><span>3rd</span></li>
+      </ol>
+      <p class="foot">The following March <b>Nancy Moran</b> took the women&rsquo;s combined club
+      championship (3:18.7) from Mary Taylor, <b>Sigrid Fagenstrom</b> won the women&rsquo;s
+      downhill, and <b>Teresa McMeel</b> won it again later that season.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="trophies">
+  <div class="wrap">
+    <div class="t"><b>The Hubbard Trophy</b><span>Named for Russell Hubbard, who was master of
+    ceremonies at the January 1940 dedication</span></div>
+    <div class="t"><b>The Morris Trophy</b><span>Named for Morris Sporting Goods, where club dues
+    were paid and where Jack Throckmorton worked</span></div>
+    <div class="t"><b>The Club Trophy</b><span>Presented at the annual dinner dance &mdash; the
+    second was held at the Hotel Rainbow palm room, April 6 1940</span></div>
+  </div>
+</div>
+
+<section class="patrol">
+  <div class="wrap" style="padding-top:58px;padding-bottom:58px">
+    <h2 style="text-align:left">Safety</h2>
+    <p class="h2sub" style="text-align:left;margin-bottom:34px">The Great Falls Ski Patrol</p>
+    <div class="split">
+      <div>
+        <svg class="badge" viewBox="0 0 220 260" role="img" aria-label="Deco ski patrol badge">
+          <path d="M110 6 L206 44 V150 q0 62-96 104Q14 212 14 150 V44 Z" fill="none" stroke="#C6A24A" stroke-width="2"/>
+          <path d="M110 20 L194 53 V148 q0 54-84 92Q26 202 26 148 V53 Z" fill="rgba(198,162,74,.07)" stroke="#C6A24A" stroke-width="1"/>
+          <g stroke="#C6A24A" stroke-width="9" stroke-linecap="square">
+            <path d="M110 74 V178"/><path d="M62 126 H158"/>
+          </g>
+          <text x="110" y="46" fill="#C6A24A" font-size="11" letter-spacing="4" text-anchor="middle"
+                font-family="Futura,sans-serif">PATROL</text>
+          <text x="110" y="212" fill="#C6A24A" font-size="11" letter-spacing="4" text-anchor="middle"
+                font-family="Futura,sans-serif">KINGS HILL</text>
+          <text x="110" y="230" fill="#E5CB84" font-size="13" letter-spacing="6" text-anchor="middle"
+                font-family="Bodoni 72,Didot,serif">1940</text>
+        </svg>
+      </div>
+      <div>
+        <p>An informal patrol existed from the club&rsquo;s first season &mdash; Jack Throckmorton
+        was a founding member in the winter of 1937-38, back when
+        <em>&ldquo;it would take five or six skiers two hours to get an injured skier to the
+        highway,&rdquo;</em> the hardest part being wrestling the toboggan back <em>up</em>
+        unpacked snow. Injuries were rare for the simple reason that skiers were rare.</p>
+
+        <p>In <b>1939 fifteen club members passed Red Cross first-aid examinations</b> to qualify,
+        instructed by <b>C. V. (Clarence) Saylor</b>. In January 1940 <b>Dr. Charles Crago</b> began
+        a second course, and those who passed it became members of the <b>National Ski Patrol</b>.</p>
+
+        <p>By the spring of 1940 the patrol was formal, and it had teeth.</p>
+
+        <blockquote>
+          <p>The U.S. Forest Service authorised the patrol to enforce safety measures on the
+          Kings Hill course.</p>
+          <cite>Contemporary clipping, c. spring 1940 &middot; SCRAP-HASTERLIK-01</cite>
+        </blockquote>
+
+        <p>Skiers were tested and <b>&ldquo;tagged&rdquo; into three ability classes</b>, and the
+        mountain was divided to match. The patrol could <b>bar a skier from a run</b>, and it could
+        <b>draft any skier</b> to pack snow or assist at an accident. The lower run was reserved
+        for novices, and the patrol gave them free instruction on it.</p>
+
+        <p style="margin-bottom:8px"><b>The patrol under Robert Selzer, c.1940:</b></p>
+        <ul class="namelist">
+          <li class="lead">Robert Selzer &middot; head</li>
+          <li>Eddie Schenck</li><li>Dan Thorson</li><li>Frank Coleman</li>
+          <li>George Prentice</li><li>Les Peters</li><li>Clifford Rumford</li>
+          <li>Bob McKenna</li><li>Alden Lohrke</li>
+        </ul>
+        <p style="margin-top:18px;margin-bottom:8px"><b>Reorganised under Richard Voorhees, October 1941:</b></p>
+        <ul class="namelist">
+          <li class="lead">Richard Voorhees &middot; head</li>
+          <li>Jim Hasterlik</li><li>Cliff Noyes</li><li>Frank Coleman</li>
+          <li>Bob Campbell</li><li>Miss Klesney</li><li>Cliff Rumford</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="plates" style="margin-top:44px">
+      <figure>
+        <img src="../../Ski%20Club%20Era%201936-1956/Photos%201936-1956/Tobaggan.jpg"
+             alt="Three men handling a wooden rescue toboggan with rolled blankets and lashings, onlookers behind" loading="lazy">
+        <figcaption>Three men working a rescue toboggan &mdash; rolled blankets, lashings, wooden
+        sled with handles &mdash; with four onlookers watching. This is the object Throckmorton
+        remembered hauling uphill through unpacked snow.
+        <span class="prov"><span class="tag inferred">Inferred</span>Patrol training or
+        demonstration. Three clear faces, none identified &middot; PH-SKICLUB</span></figcaption>
+      </figure>
+      <figure>
+        <img src="../../Ski%20Club%20Era%201936-1956/Photos%201936-1956/Bob%20Selzer.jpg"
+             alt="A young man in a patterned Fair Isle sweater and soft felt hat low on a snow slope, seen past a crossed pair of long wooden skis" loading="lazy">
+        <figcaption>A young man in a Fair Isle sweater and a soft felt hat, shot from below past a
+        crossed pair of long wooden skis.
+        <span class="prov"><span class="tag inferred">Filename</span>Identified as Bob Selzer &mdash;
+        who led the patrol from c.1940 &mdash; by the filename only. Undated &middot; PH-SKICLUB</span></figcaption>
+      </figure>
+      <figure>
+        <img src="../../Ski%20Club%20Era%201936-1956/Photos%201936-1956/Robert%20Kenna.jpg"
+             alt="A young skier in a white anorak with a chest emblem, standing beside dark race flags with two skiers behind" loading="lazy">
+        <figcaption>A white anorak with a small chest emblem, lace-up leather boots, cable
+        bindings, bamboo poles &mdash; and, beside him, <b>dark race flags</b>. One of very few
+        competition images from the era.
+        <span class="prov"><span class="tag inferred">Filename</span>Filed as Robert Kenna. Two
+        skiers behind him are unidentified &middot; PH-SKICLUB</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="away wrap">
+  <h2 style="text-align:left">Away from home</h2>
+  <p class="h2sub" style="text-align:left;margin-bottom:30px">Where Kings Hill skiers finished</p>
+  <table>
+    <tr><th style="width:190px">Date</th><th>Meet</th><th>Result</th></tr>
+    <tr><td>Feb 23, 1940</td><td>State interscholastic meet, Bozeman &mdash; team selected at Kings Hill</td>
+      <td>Jim Hasterlik, Bob Sherman, Richard Voorhees, Bob Steel, Bob Campbell; sponsor Eino Bofto.
+      Skiing was not yet recognised by the Montana state board of control</td></tr>
+    <tr><td>Jan 5, 1941</td><td>Selection races, Neihart course</td>
+      <td><b>George Savage wins both events</b> &mdash; the mile-and-a-half downhill in 1:22.2 and
+      the short slalom in 34.2 sec. Squad: Savage, Joe Taylor, Dan Moran, George Prentice,
+      Bob Seltzer, Dan Thorson</td></tr>
+    <tr><td>Jan 12-13, 1941</td><td>Montana state tryouts, Anaconda</td>
+      <td><b>George Savage makes the six-man Montana team</b> for Sun Valley (264.6 pts, second
+      overall). Great Falls place 4th of seven clubs, 904.7 pts</td></tr>
+    <tr><td>Feb 1941</td><td>NRMSA meet, Hell Roaring course, Whitefish</td>
+      <td>George Savage second, class A downhill</td></tr>
+    <tr><td>Jun 8, 1941</td><td>Logan Pass ski meet, Glacier Park</td>
+      <td>Campbell of Great Falls wins the men&rsquo;s slalom; Voorhees third. The results list
+      <em>&ldquo;Thorson, Los Angeles&rdquo;</em> &mdash; the club&rsquo;s first champion had left Montana</td></tr>
+    <tr><td>Feb 14-15, 1942</td><td>Montana state high school meet, Whitefish</td>
+      <td><b>Great Falls wins the downhill</b> &mdash; Frank Steel 1st, Jim Hasterlik 2nd.
+      <b>Richard Voorhees wins the slalom.</b> Coach George Savage</td></tr>
+    <tr><td>Apr 3-4, 1942</td><td>First Western American Legion Junior Championships, Sun Valley</td>
+      <td>Jim Hasterlik, Richard Voorhees, Dick Petterson, Ralph Savage; coached by Bob Campbell
+      and George Savage. The last race in the scrapbook before the war closes it</td></tr>
+  </table>
+
+  <div class="memorial">
+    <h3>Dan Thorson</h3>
+    <p>He won the club&rsquo;s first championships in March 1939 &mdash; downhill, slalom and
+    combined &mdash; took the men&rsquo;s slalom at the dedication in January 1940, and won the
+    club downhill that March by more than nine seconds. By June 1941 the results sheets were
+    listing him as <em>&ldquo;Thorson, Los Angeles.&rdquo;</em></p>
+    <p>In 2011 <b>Jim Hasterlik</b> told the <em>Great Falls Tribune</em> that Thorson was
+    <em>&ldquo;one of Montana&rsquo;s first casualties in World War II.&rdquo;</em></p>
+    <p><span class="tag open">Open</span><b>This is not verified.</b> It rests on a single
+    recollection seventy years after the fact. The archive holds seven scrapbook pages of his
+    1939-40 victories and no record at all of his death. Confirming it &mdash; through Montana
+    casualty lists, a <em>Tribune</em> death notice, or a grave &mdash; is the most emotionally
+    significant piece of unfinished work in this project.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Sources.</b> Jim Hasterlik&rsquo;s ski scrapbook, <code>SCRAP-HASTERLIK-01</code> &mdash;
+    contemporary race reports and results, 1939&ndash;1942 &middot;
+    <em>Great Falls Tribune</em>, March 17 1988, <code>NEWS-1988-03-17-TRIB</code> &middot;
+    <em>Great Falls Tribune</em>, December 4 2011, <code>NEWS-2011-12-04-TRIB</code> &middot;
+    photographs <code>PH-SKICLUB</code>.<br>
+    <b>Times and spellings</b> are given exactly as the 1939&ndash;1942 newspapers printed them,
+    including variants of the same name (Selzer / Seltzer, Schenck / Schenk, Steel / Steele).
+    <br><b>A design mock-up</b> for the Showdown Montana history project.
+  </div>
+</footer>
+
+</body>
+</html>

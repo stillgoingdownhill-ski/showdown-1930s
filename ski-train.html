@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ski Train, January 23 1938 — Showdown Montana</title>
+<style>
+/* ============================================================
+   PAGE 2 — "THE SKI TRAIN"
+   Design idiom: Streamline Moderne railway poster & timetable,
+   c.1937. Midnight blue and gold, speed lines, ticket stubs,
+   engraved Copperplate display caps.
+   ============================================================ */
+:root{
+  --midnight:#101B33; --deep:#1B2B4D; --gold:#C9A227; --brass:#E0BE55;
+  --cream:#F0EAD8; --steel:#8B98AE; --red:#9C2B2B; --paper:#EDE6D2;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--midnight);color:var(--cream);
+  font-family:"Futura","Jost","Avenir Next","Century Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.disp{font-family:"Copperplate","Copperplate Gothic Light","Optima",serif;letter-spacing:.09em}
+
+/* ---------- NAV : brass rail ---------- */
+nav{background:var(--deep);border-bottom:3px solid var(--gold)}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0 auto;padding:0;max-width:1060px}
+nav a{display:block;padding:13px 17px;color:var(--steel);text-decoration:none;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+nav a:hover{color:var(--brass)}
+nav a[aria-current]{color:var(--midnight);background:var(--gold)}
+
+/* ---------- HERO : poster ---------- */
+.poster{position:relative;overflow:hidden;padding:70px 0 90px;
+  background:linear-gradient(180deg,var(--midnight) 0%,#16264A 100%)}
+.speed{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.speed i{position:absolute;height:2px;background:var(--gold);opacity:.30}
+.speed i:nth-child(1){top:22%;left:-6%;width:52%}
+.speed i:nth-child(2){top:26%;left:-6%;width:74%;opacity:.16}
+.speed i:nth-child(3){top:30%;left:-6%;width:38%;opacity:.22}
+.speed i:nth-child(4){bottom:24%;right:-6%;width:60%;opacity:.18}
+.speed i:nth-child(5){bottom:28%;right:-6%;width:40%;opacity:.26}
+
+.poster .wrap{position:relative;z-index:2;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.5em;color:var(--gold);text-transform:uppercase;margin:0 0 26px}
+h1{margin:0;font-size:clamp(40px,7.4vw,86px);line-height:.94;text-transform:uppercase;
+  font-weight:400;color:var(--cream);
+  font-family:"Copperplate","Copperplate Gothic Light","Optima",serif;letter-spacing:.06em}
+.h1sub{display:block;font-size:.38em;letter-spacing:.34em;color:var(--gold);margin-top:22px}
+.chevrons{display:flex;justify-content:center;gap:8px;margin:34px 0 30px}
+.chevrons span{width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;
+  border-left:16px solid var(--gold)}
+.chevrons span:nth-child(2){opacity:.72}.chevrons span:nth-child(3){opacity:.46}
+.chevrons span:nth-child(4){opacity:.24}
+.dek{max-width:56ch;margin:0 auto;font-size:17px;line-height:1.66;color:#CFD8E6}
+
+.loco{display:block;width:100%;max-width:900px;margin:44px auto -90px;height:auto}
+
+/* ---------- TICKET ---------- */
+.ticket-zone{background:var(--paper);color:var(--midnight);padding:120px 0 64px}
+.ticket{max-width:640px;margin:0 auto;background:#FBF6E7;border:2px solid var(--midnight);
+  box-shadow:0 12px 0 rgba(16,27,51,.14);display:grid;grid-template-columns:1fr 190px}
+.ticket .main{padding:28px 30px}
+.ticket .stub{border-left:3px dashed var(--midnight);padding:28px 22px;text-align:center;
+  background:repeating-linear-gradient(45deg,rgba(201,162,39,.10) 0 8px,transparent 8px 16px)}
+.ticket .rr{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.ticket h3{margin:10px 0 4px;font-size:26px;text-transform:uppercase;
+  font-family:"Copperplate","Optima",serif;letter-spacing:.05em}
+.ticket .route{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#4A587A;margin-bottom:18px}
+.tk-rows{width:100%;border-collapse:collapse;font-size:13px}
+.tk-rows td{padding:6px 0;border-bottom:1px dotted rgba(16,27,51,.35)}
+.tk-rows td:last-child{text-align:right;font-weight:700}
+.fare{font-size:44px;font-weight:700;letter-spacing:-.02em;margin:6px 0 2px}
+.stub small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#4A587A;line-height:1.7}
+
+/* ---------- TIMETABLE ---------- */
+.tt{background:var(--paper);color:var(--midnight);padding:0 0 80px}
+h2{font-size:12px;letter-spacing:.36em;text-transform:uppercase;margin:0 0 8px;color:var(--red)}
+.h2rule{height:3px;background:var(--midnight);margin-bottom:26px}
+table.sched{width:100%;border-collapse:collapse;font-size:15px}
+table.sched th{text-align:left;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  padding:10px 12px;background:var(--midnight);color:var(--brass)}
+table.sched td{padding:13px 12px;border-bottom:1px solid rgba(16,27,51,.2);vertical-align:top;line-height:1.5}
+table.sched tr:nth-child(even) td{background:rgba(201,162,39,.09)}
+table.sched td:first-child{white-space:nowrap;font-weight:700;color:var(--red)}
+
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start;margin-top:56px}
+.body p{font-size:16px;line-height:1.72;margin:0 0 18px}
+.body p:first-child::first-letter{float:left;font-size:62px;line-height:.8;padding:4px 10px 0 0;
+  color:var(--red);font-family:"Copperplate","Optima",serif}
+
+blockquote{margin:32px 0;padding:22px 26px;background:var(--midnight);color:var(--cream);
+  border-left:8px solid var(--gold)}
+blockquote p{margin:0;font-size:19px;line-height:1.5;font-style:italic}
+blockquote cite{display:block;margin-top:14px;font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;font-style:normal;color:var(--brass)}
+
+.backers{background:#FBF6E7;border:2px solid var(--midnight);padding:24px 26px}
+.backers h4{margin:0 0 6px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.backers ul{margin:14px 0 0;padding:0;list-style:none}
+.backers li{padding:9px 0;border-bottom:1px dotted rgba(16,27,51,.35);font-size:14px}
+.backers li:last-child{border-bottom:0}
+
+.prov{display:block;margin-top:10px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#4A587A}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor;font-size:9px;letter-spacing:.14em;margin-right:6px}
+.tag.stated{color:#2C5240}.tag.inferred{color:var(--red)}
+
+footer{background:var(--midnight);padding:40px 0 54px;font-size:13px;line-height:1.7;color:var(--steel)}
+footer b{color:var(--brass)}
+
+@media(max-width:860px){
+  .two{grid-template-columns:1fr;gap:30px}
+  .ticket{grid-template-columns:1fr}
+  .ticket .stub{border-left:0;border-top:3px dashed var(--midnight)}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="index.html">The Thirties</a></li>
+    <li><a href="ski-train.html" aria-current="page">The Ski Train</a></li>
+    <li><a href="the-tow.html">Building the Tow</a></li>
+    <li><a href="dedication.html">The Dedication</a></li>
+    <li><a href="the-club.html">The Club</a></li>
+    <li><a href="racing-and-patrol.html">Racing &amp; Patrol</a></li>
+  </ul>
+</nav>
+
+<header class="poster">
+  <div class="speed"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <p class="eyebrow">Sunday &middot; January 23 &middot; 1938</p>
+    <h1>The Ski Train<span class="h1sub">Great Falls to Neihart</span></h1>
+    <div class="chevrons"><span></span><span></span><span></span><span></span></div>
+    <p class="dek">Two coaches and two combination baggage cars, over a hundred skiers aboard,
+    skis rented on the train and waxed in the baggage car. It lost money. They ran it again anyway.</p>
+  </div>
+  <svg class="loco" viewBox="0 0 900 200" role="img" aria-label="Stylised streamlined locomotive and cars">
+    <g fill="none" stroke="#C9A227" stroke-width="1.5" opacity=".5">
+      <path d="M0 168 H900"/><path d="M0 176 H900"/>
+    </g>
+    <g fill="#F0EAD8">
+      <path d="M120 60 q46-34 104-34 h96 v112 H120 Z"/>
+      <rect x="326" y="44" width="176" height="94"/>
+      <rect x="510" y="44" width="176" height="94"/>
+      <rect x="694" y="44" width="150" height="94"/>
+    </g>
+    <g fill="#101B33">
+      <rect x="176" y="58" width="30" height="26"/><rect x="216" y="58" width="30" height="26"/>
+      <rect x="256" y="58" width="30" height="26"/>
+      <rect x="344" y="60" width="34" height="30"/><rect x="388" y="60" width="34" height="30"/>
+      <rect x="432" y="60" width="34" height="30"/>
+      <rect x="528" y="60" width="34" height="30"/><rect x="572" y="60" width="34" height="30"/>
+      <rect x="616" y="60" width="34" height="30"/>
+      <rect x="712" y="60" width="46" height="30"/><rect x="770" y="60" width="46" height="30"/>
+    </g>
+    <g fill="#C9A227">
+      <rect x="120" y="100" width="724" height="7"/>
+    </g>
+    <g fill="#101B33" stroke="#C9A227" stroke-width="3">
+      <circle cx="160" cy="152" r="17"/><circle cx="212" cy="152" r="17"/><circle cx="264" cy="152" r="17"/>
+      <circle cx="360" cy="152" r="13"/><circle cx="466" cy="152" r="13"/>
+      <circle cx="544" cy="152" r="13"/><circle cx="650" cy="152" r="13"/>
+      <circle cx="728" cy="152" r="13"/><circle cx="810" cy="152" r="13"/>
+    </g>
+    <g stroke="#C9A227" stroke-width="2" opacity=".65">
+      <path d="M40 74 H112"/><path d="M14 88 H112"/><path d="M52 102 H112"/>
+    </g>
+  </svg>
+</header>
+
+<section class="ticket-zone">
+  <div class="ticket">
+    <div class="main">
+      <div class="rr">Great Northern Railway &middot; Excursion</div>
+      <h3>Ski Special</h3>
+      <div class="route">Great Falls &rarr; Neihart &rarr; Great Falls</div>
+      <table class="tk-rows">
+        <tr><td>Date of travel</td><td>Sunday, Jan. 23, 1938</td></tr>
+        <tr><td>Consist</td><td>4 cars</td></tr>
+        <tr><td>Skiers carried</td><td>125</td></tr>
+        <tr><td>Sponsor</td><td>Junior Chamber of Commerce</td></tr>
+        <tr><td>Organised by</td><td>Sam Stephenson Jr.</td></tr>
+        <tr><td>Snow on the ground</td><td>About 3&frac12; feet</td></tr>
+      </table>
+    </div>
+    <div class="stub">
+      <small>Round Trip</small>
+      <div class="fare">$2<span style="font-size:.5em">.05</span></div>
+      <small>Skis for hire<br>on board<br><br>Train serves as<br>warming house<br>all day</small>
+    </div>
+  </div>
+</section>
+
+<section class="tt">
+  <div class="wrap">
+    <div class="two">
+      <div class="body">
+        <h2>The day</h2><div class="h2rule"></div>
+        <p>The train was the Junior Chamber of Commerce&rsquo;s idea and Sam Stephenson Jr.&rsquo;s
+        organising, and it did something no amount of advertising had managed: it put a hundred
+        Great Falls people on a mountain sixty-eight miles away, all on the same morning, and
+        got them home again.</p>
+        <p>It was not a lift-served ski area they were going to. There was no lift anywhere in
+        the Little Belts in January 1938 &mdash; the first rope tow was still a winter away. What
+        Neihart had was gulches, a schoolhouse hill, a mine road, and a cut through the timber
+        along the power line. What the train had was a baggage car fitted out as a ski shop, where
+        <b>Jack Throckmorton</b> &mdash; then working for Morris Sporting Goods &mdash; waxed skis
+        on the way up.</p>
+        <p>The mayor of Neihart met the party at the station and offered them the run of the town.
+        On the way home the ski shop became something else: a hideaway for skiers who had partied
+        too hard, and, by the light of the cars&rsquo; kerosene lamps, the setting for a mock
+        wedding.</p>
+
+        <blockquote>
+          <p>&ldquo;A hideaway for skiers who partied too hard.&rdquo;</p>
+          <cite>Great Falls Tribune, March 17 1988 &mdash; on the return leg</cite>
+        </blockquote>
+
+        <p>Two ski trains ran that season and <b>both lost money</b>. By February 27 the club had
+        switched to a chartered bus &mdash; and that bus went further than the train ever had,
+        past Neihart and up to the top of Kings Hill, dropping skiers at their favourite slides.
+        The fare was about $1.75 and the equipment followed in a truck donated by Home Oil.</p>
+        <p>That bus, not the train, is the first documented organised trip to the ground the ski
+        area still stands on.</p>
+        <span class="prov"><span class="tag stated">Stated</span>Contemporary clippings in
+        SCRAP-HASTERLIK-01; car count, headcount, fare and the baggage-car ski shop from
+        NEWS-1988-03-17-TRIB, credited there to research by Donna Wahlberg</span>
+      </div>
+
+      <div>
+        <div class="backers">
+          <h4>Underwritten by</h4>
+          <ul>
+            <li>Murphy-Maclay</li>
+            <li>Morris Sporting Goods</li>
+            <li>Strain Brothers</li>
+            <li>Home Oil</li>
+            <li>The Club Cafeteria</li>
+            <li>Cooper, Stephenson &amp; Glover</li>
+            <li>J. W. Freeman</li>
+          </ul>
+          <span class="prov"><span class="tag stated">Stated</span>SCRAP-HASTERLIK-01</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:60px">
+      <h2>That first winter, in order</h2><div class="h2rule"></div>
+      <table class="sched">
+        <tr><th style="width:170px">Date</th><th>Movement</th><th style="width:130px">Result</th></tr>
+        <tr><td>Winter 1937-38</td><td>Reider Byfuglin, instructor to the Great Falls Recreation Association, gives the first public ski classes in the city &mdash; free, on a hill southwest of town, sponsored jointly by the club, the Recreation Association and the WPA</td><td>&mdash;</td></tr>
+        <tr><td>c. Jan 1938</td><td>The CCC camp on Belt Creek, eight miles beyond Monarch, is opened to Great Falls skiers. CCC workers build a temporary ski jump at the club&rsquo;s request; Capt. E. Brinkman commands the camp</td><td>Byfuglin jumps 122 ft before ~350 spectators</td></tr>
+        <tr><td>Sun, Jan 23 1938</td><td><b>The first ski train runs to Neihart</b></td><td>Lost money</td></tr>
+        <tr><td>c. late Jan 1938</td><td>The Great Falls Ski Club holds its first meeting. Temporary officers: Sam Stephenson Jr., Jim McFarland, Bill Bertsche</td><td>Club formed</td></tr>
+        <tr><td>c. Feb 1938</td><td>Organisation &ldquo;perfected.&rdquo; Permanent officers elected; a committee appointed to choose a name and an emblem; dues set at $1, payable at Morris Sporting Goods</td><td>Incorporation voted</td></tr>
+        <tr><td>Sun, Feb 27 1938</td><td><b>A chartered bus runs to the top of Kings Hill</b>, dropping skiers at their favourite slides. Byfuglin lays out several runs and builds a jump at Neihart</td><td>Fare ~$1.75</td></tr>
+      </table>
+      <span class="prov"><span class="tag stated">Stated</span>All rows from contemporary
+      newspaper clippings preserved in Jim Hasterlik&rsquo;s scrapbook &middot; SCRAP-HASTERLIK-01</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Open question.</b> The 1988 <em>Tribune</em> account has Throckmorton dating the club&rsquo;s
+    founding to January <b>1937</b>, at the YMCA, with the ski train &ldquo;a year later.&rdquo;
+    The contemporary clippings date the first meeting to late January <b>1938</b> &mdash; the same
+    week as the train. Both cannot be right. Was there an earlier organising meeting the papers
+    did not report?
+  </div>
+</footer>
+
+</body>
+</html>
